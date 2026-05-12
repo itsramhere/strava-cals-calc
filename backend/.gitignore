@@ -1,0 +1,24 @@
+node_modules
+
+# Keep environment variables out of version control
+.env
+
+# Compiled output
+dist/
+generated/
+
+# Prisma compiled config (generated from prisma.config.ts)
+prisma.config.js
+prisma.config.js.map
+prisma.config.d.ts
+prisma.config.d.ts.map
+
+# Compiled source map files in src/
+src/**/*.js
+src/**/*.js.map
+src/**/*.d.ts
+src/**/*.d.ts.map
+
+# OS files
+.DS_Store
+Thumbs.db

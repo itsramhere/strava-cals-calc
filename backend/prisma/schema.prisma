@@ -1,0 +1,49 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id              String     @id @default(uuid())
+  email           String     @unique
+  passwordHash    String
+  stravaId        String?    @unique
+  height          Float?     // in cm
+  weight          Float?     // in kg
+  age             Int?
+  gender          String?
+  accessToken     String?
+  refreshToken    String?
+  tokenExpiresAt  DateTime?  // When the Strava access token expires
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  activities      Activity[]
+}
+
+model Activity {
+  id                 String   @id // Strava's activity ID (stored as string to avoid precision issues)
+  userId             String
+  user               User     @relation(fields: [userId], references: [id])
+  name               String
+  type               String
+  distance           Float
+  movingTime         Int
+  startDate          DateTime
+  averageSpeed       Float
+  stravaCalories     Float?
+  calculatedCalories Float?
+  elevationGain      Float?
+  averageHeartrate   Float?
+  mapPolyline        String?
+  metValueUsed       Float?
+
+  @@index([userId, startDate])
+}

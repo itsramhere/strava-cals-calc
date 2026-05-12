@@ -1,0 +1,5 @@
+# Root-level catch-all
+node_modules
+.env
+.DS_Store
+Thumbs.db
